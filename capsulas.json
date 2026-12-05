@@ -45,7 +45,7 @@
     "brandImageUrl": "https://lafamilleatable.com/cdn/shop/files/08445291112469_C8N1_s01.jpg?v=1779865519&width=1946",
     "capsuleImageUrl": "https://images.tcdn.com.br/img/img_prod/638868/30_capsulas_de_cafe_nescafe_farmers_origins_colombia_10850_4_1b3d812af2d3b1cbf45f729f9c882294.jpg",
     "descriptionUrl": "https://www.nescafe.com/br/cafes/farmers-origins-colombia",
-    "isAvailable": false
+    "isAvailable": true
   },
   {
     "name": "Colombia Decaffeinato",
@@ -77,7 +77,7 @@
     "brandImageUrl": "https://lafamilleatable.com/cdn/shop/files/08445291144453_C8N1_s01.jpg?v=1779865520&width=1946",
     "capsuleImageUrl": "https://http2.mlstatic.com/D_Q_NP_735323-MLA80622390616_112024-O.webp",
     "descriptionUrl": "https://www.nescafe.com/br/cafes/farmers-origins-mexico",
-    "isAvailable": true
+    "isAvailable": false
   },
   {
     "name": "Pike Place Roast",
