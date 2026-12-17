@@ -286,5 +286,21 @@
     "capsuleImageUrl": "",
     "descriptionUrl": "",
     "isAvailable": false
+  },
+  {
+    "name": "Ispirazione Napoli",
+    "brand": "Nespresso",
+    "brandImageUrl": "https://faller.one/espresso-jar/img/ispirazione-napoli-caixa.jpg",
+    "capsuleImageUrl": "https://faller.one/espresso-jar/img/ispirazione-napoli-capsula.jpg",
+    "descriptionUrl": "https://www.nespresso.com/br/pt/order/capsules/original/capsulas-cafe-ispirazione-napoli",
+    "isAvailable": true
+  },
+  {
+    "name": "Paris Espresso",
+    "brand": "Nespresso",
+    "brandImageUrl": "https://faller.one/espresso-jar/img/paris-espresso-caixa.jpg",
+    "capsuleImageUrl": "https://faller.one/espresso-jar/img/paris-espresso-capsula.jpg",
+    "descriptionUrl": "https://www.nespresso.com/br/pt/order/capsules/original/cafe-espresso-paris",
+    "isAvailable": true
   }
 ]
