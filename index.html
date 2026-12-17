@@ -951,110 +951,6 @@
             color: var(--muted);
         }
 
-        /* Em falta */
-        .soldout {
-            margin-top: 48px;
-            border-radius: var(--radius);
-            border: 1px solid var(--line);
-            background: rgba(246, 235, 219, .03);
-        }
-
-        .soldout[hidden] { display: none; }
-
-        .soldout summary {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 18px 20px;
-            list-style: none;
-            cursor: pointer;
-            border-radius: var(--radius);
-            font-weight: 600;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .soldout summary::-webkit-details-marker { display: none; }
-
-        .soldout__icon {
-            display: grid;
-            place-items: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: rgba(246, 235, 219, .06);
-            color: var(--muted);
-            flex: none;
-        }
-
-        .soldout__icon svg { width: 18px; height: 18px; }
-
-        .soldout__label {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.25;
-        }
-
-        .soldout__label small {
-            color: var(--faint);
-            font-size: 12.5px;
-            font-weight: 500;
-        }
-
-        .soldout__count {
-            margin-left: auto;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(246, 235, 219, .08);
-            color: var(--muted);
-            font-size: 12.5px;
-        }
-
-        .soldout__chev {
-            width: 18px;
-            height: 18px;
-            color: var(--faint);
-            transition: transform .4s var(--spring);
-            flex: none;
-        }
-
-        .soldout[open] .soldout__chev { transform: rotate(180deg); }
-
-        .soldout__body {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-            gap: 22px 28px;
-            padding: 6px 20px 22px;
-            border-top: 1px solid var(--line);
-            padding-top: 20px;
-        }
-
-        .soldout__brand {
-            margin: 0 0 10px;
-            color: var(--faint);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: .16em;
-            text-transform: uppercase;
-        }
-
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .chips li {
-            padding: 6px 11px;
-            border-radius: 999px;
-            border: 1px dashed rgba(246, 235, 219, .16);
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.2;
-        }
-
         /* Rodapé */
         .footer {
             display: grid;
@@ -1300,21 +1196,6 @@
             <h3>O pote está vazio!</h3>
             <p>Não há cápsulas disponíveis no momento. Está na hora de reabastecer o estoque de café.</p>
         </div>
-
-        <details class="soldout" id="soldout" hidden>
-            <summary>
-                <span class="soldout__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M4 7h16M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <span class="soldout__label">
-                    Em falta no momento
-                    <small>Já acabaram — esperando reposição</small>
-                </span>
-                <span class="soldout__count" id="soldout-count"></span>
-                <svg class="soldout__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </summary>
-            <div class="soldout__body" id="soldout-body"></div>
-        </details>
     </main>
 
     <footer class="footer wrap">
@@ -1600,27 +1481,6 @@
             ));
         }
 
-        function montarEmFalta(lista) {
-            const det = $("#soldout");
-            if (!lista.length) { det.hidden = true; return; }
-
-            const porMarca = new Map();
-            for (const c of lista) {
-                const marca = texto(c.brand) || "Outras";
-                if (!porMarca.has(marca)) porMarca.set(marca, []);
-                porMarca.get(marca).push(texto(c.name) || "Sem nome");
-            }
-
-            $("#soldout-count").textContent = lista.length;
-            $("#soldout-body").replaceChildren(...[...porMarca].map(([marca, nomes]) =>
-                el("div", {},
-                    el("h4", { class: "soldout__brand" }, marca),
-                    el("ul", { class: "chips" }, nomes.map((n) => el("li", {}, n)))
-                )
-            ));
-            det.hidden = false;
-        }
-
         // ---------- "Me surpreenda" ----------
         let ocupado = false;
         let ultimaEscolha = -1;
@@ -1659,7 +1519,6 @@
         // ---------- Montagem ----------
         function renderizar(capsulas, { demo, atualizado }) {
             const lista = capsulas.filter((c) => c && disponivel(c.isAvailable));
-            const emFalta = capsulas.filter((c) => c && !disponivel(c.isAvailable));
             const cores = atribuirCores(lista);
             const n = lista.length;
 
@@ -1708,9 +1567,6 @@
                 grid.classList.toggle("grid--solo", n === 1);
             }
             $("#flip-note").hidden = !grid.querySelector("button.plate");
-
-            montarEmFalta(emFalta);
-            if (n === 0) $("#soldout").open = true;
 
             $("#surprise").onclick = () => surpreender(lista);
         }
